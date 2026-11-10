@@ -2672,3 +2672,24 @@ PostgreSQL (FPC Linux, the worker through the broker): 686 + worker 79 + client 
 api's stops with the known pool `EThreadError` (M5, pascal-db-faa, open). Delphi 12: unit tests
 132 of 132 on Win32 and Win64, 0 leaks; `tools/test_http.sh` on the Win32 and the Win64 builds:
 675 + worker 68 + client 29 + desktop smoke 56 on each, 0 failed, the same traces line.
+
+### pascal-common-faa 1.31.0 and pascal-api-infra-faa 0.33.0 adopted (2026-11-10)
+
+The HTTP transport this application gave to pascal-api-infra-faa (decision 9, 0.31.0) moved on to
+pascal-common-faa 1.31.0 (`PascalCommon.Http`, `.Http.Client`, `.Http.Fake`; that library's
+`docs/http-design.md`). pascal-api-infra-faa 0.33.0 keeps `IHttpTransport`, `TTransportRequest`,
+`EHttpTransport`, `NewHttpTransport` and `TFakeHttpTransport` as aliases, so `Agenda.HttpClient`,
+`Agenda.HttpSession`, `Agenda.Client`, the desktop units and their tests compile **unchanged**.
+The client under them is new: one HTTP/1.1 client on both compilers (no fphttpclient on FPC, no
+WinHTTP on Delphi), https verified (chain and host name), a keep-alive pool per transport. Read
+in the code before moving: every path segment and query value already goes through
+`PcPercentEncode` (`PathId`, `ApiQuery`; the client refuses a URL with a character that must be
+encoded), no request sets a header the transport owns (`Host`, `Content-Length`,
+`Transfer-Encoding`, `Connection`), and no test compares the transport's class name or message.
+The desktop client gets its transport once, at login (`TDesktop.LogIn` passes
+`NewHttpTransport` to `TLoginModel`), so its later calls can use that transport's pool.
+
+Results: FPC unit tests 132 of 132 on Windows, 0 leaks. `tools/test_http.sh` on Windows (SQLite):
+675 + worker 74 + client 29 + desktop smoke 56, 0 failed, "84 spans, 24 actions, 36 calls (26
+inside an action), all in the api's log", the same as before. Not run this time: PostgreSQL,
+Linux and Delphi.
