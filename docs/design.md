@@ -2693,3 +2693,23 @@ Results: FPC unit tests 132 of 132 on Windows, 0 leaks. `tools/test_http.sh` on 
 675 + worker 74 + client 29 + desktop smoke 56, 0 failed, "84 spans, 24 actions, 36 calls (26
 inside an action), all in the api's log", the same as before. Not run this time: PostgreSQL,
 Linux and Delphi.
+
+### OPCB 0.9.0 adopted (2026-12-22)
+
+`external/opcb` moved from v0.2.0 to v0.9.0, the bridge to its 1.0: what 1.0 removes is
+`deprecated` there, next to its replacement (OPCB's `MIGRATING.md`). The desktop client built
+unchanged on it, with 7 deprecation warnings, all `SetControlHeight`/`UnsetControlHeight`.
+They are now `SetDefaultHeight` (`SetDefaultProp(TControl, 'Height', ...)`), which answers the
+OPCB item M6 left open ("`SetControlHeight` applied over an explicit height"): a default, so a
+builder's own height wins over it, and sub-levels inherit it. The booking dialog no longer needs
+`UnsetControlHeight` after its grid, nor the eight `WithHeight(23)` that stood in for the
+default; the customer dialog drops its `UnsetControlHeight` too. The login and day windows only
+change the name (no builder there sets a height that the default would have overridden, and no
+sub-level below them).
+
+Results: FPC Windows (LCL) and Delphi Win32 (VCL), the desktop client and the smoke build with no
+OPCB warning; the desktop smoke 56 of 56 on both, 0 leaks. The six screenshots (`SMOKE_SHOTS`)
+taken before and after the change on LCL: the same sizes, and the only pixels that differ are
+the smoke's random names. Not run this time: `tools/test_http.sh` as a whole (its MCP
+scenarios fail before the desktop part, on the unchanged tree too: to look at on its own),
+Win64, Linux.

@@ -119,7 +119,7 @@ begin
     LCreator
       .SetOwnerAndParent(Self, Self)
       .SetTopLeft(12, 12)
-      .SetControlHeight(23)
+      .SetDefaultHeight(23)
       .GridInit(2, 2)
       .GridSetCellWidthAndHeight(300, 30)
       .GridSetColWidth(0, 90)
@@ -129,26 +129,24 @@ begin
       .Add(TControlBuilder.Create(TLabel).WithCaption('Professional'))
       .Add(TControlBuilder.Create(TComboBox, 'cbxProfessional', FProfessional))
       .GridFinish
-      // Every control below has its own height: SetControlHeight would force
-      // 23 on the lists too (OPCB applies it over an explicit height).
-      .UnsetControlHeight
+      // 23 high unless a builder says otherwise (the lists, the status, the
+      // buttons): a default, so an explicit height wins over it.
       .SetDirection(cpdHorizontal)
       .SetSpace(8, 5)
       .BreakLine(4)
-      .Add(TControlBuilder.Create(TLabel).WithCaption('Day').WithWidth(85).WithHeight(23))
+      .Add(TControlBuilder.Create(TLabel).WithCaption('Day').WithWidth(85))
       .Add(TControlBuilder.Create(TButton, 'btnPrevious').WithCaption('<').WithWidth(30)
-        .WithHeight(23).WithOnClick(PreviousClick))
-      .Add(TControlBuilder.Create(TLabel, 'lblDate', FDate).WithCaption('').WithWidth(80)
-        .WithHeight(23))
+        .WithOnClick(PreviousClick))
+      .Add(TControlBuilder.Create(TLabel, 'lblDate', FDate).WithCaption('').WithWidth(80))
       .Add(TControlBuilder.Create(TButton, 'btnNext').WithCaption('>').WithWidth(30)
-        .WithHeight(23).WithOnClick(NextClick))
+        .WithOnClick(NextClick))
       .BreakLine(8)
-      .Add(TControlBuilder.Create(TLabel).WithCaption('Free times').WithWidth(140).WithHeight(23))
-      .Add(TControlBuilder.Create(TEdit, 'edtSearch', FSearch).WithWidth(110).WithHeight(23))
+      .Add(TControlBuilder.Create(TLabel).WithCaption('Free times').WithWidth(140))
+      .Add(TControlBuilder.Create(TEdit, 'edtSearch', FSearch).WithWidth(110))
       .Add(TControlBuilder.Create(TButton, 'btnSearch').WithCaption('Find customer')
-        .WithWidth(85).WithHeight(23).WithOnClick(SearchClick))
+        .WithWidth(85).WithOnClick(SearchClick))
       .Add(TControlBuilder.Create(TButton, 'btnNewCustomer').WithCaption('New...')
-        .WithWidth(50).WithHeight(23).WithOnClick(NewCustomerClick))
+        .WithWidth(50).WithOnClick(NewCustomerClick))
       .BreakLine(4)
       .Add(TControlBuilder.Create(TListBox, 'lbxSlots', FSlots).WithWidth(140).WithHeight(200))
       .Add(TControlBuilder.Create(TListBox, 'lbxCustomers', FCustomers).WithWidth(261)

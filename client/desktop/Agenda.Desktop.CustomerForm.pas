@@ -137,7 +137,7 @@ begin
     LCreator
       .SetOwnerAndParent(Self, Self)
       .SetTopLeft(12, 12)
-      .SetControlHeight(23)
+      .SetDefaultHeight(23)
       .GridInit(3, 2)
       .GridSetCellWidthAndHeight(260, 30)
       .GridSetColWidth(0, 80)
@@ -149,7 +149,6 @@ begin
       .Add(TControlBuilder.Create(TLabel).WithCaption('Email'))
       .Add(TControlBuilder.Create(TEdit, 'edtEmail', FEmail))
       .GridFinish
-      .UnsetControlHeight
       .SetDirection(cpdHorizontal)
       .BreakLine(4)
       .Add(TControlBuilder.Create(TLabel, 'lblStatus', FStatus).WithCaption('').WithWidth(340)

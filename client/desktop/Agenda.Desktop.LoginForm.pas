@@ -62,7 +62,7 @@ begin
     LCreator
       .SetOwnerAndParent(Self, Self)
       .SetTopLeft(12, 12)
-      .SetControlHeight(23)
+      .SetDefaultHeight(23)
       .GridInit(4, 2)
       .GridSetCellWidthAndHeight(240, 30)
       .GridSetColWidth(0, 80)
